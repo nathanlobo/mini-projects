@@ -1,3 +1,6 @@
+from project_errors import install_error_handler, install_tk_error_handler
+install_error_handler()
+
 import tkinter as tk
 import random
 
@@ -92,6 +95,7 @@ class DotDodgerGame:
 # Run the game
 def run_game():
     root = tk.Tk()
+    install_tk_error_handler(root)
     game = DotDodgerGame(root)
     root.mainloop()
 

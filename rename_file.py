@@ -1,3 +1,6 @@
+from project_errors import install_error_handler
+install_error_handler()
+
 import os
 import shutil
 import re
@@ -48,7 +51,6 @@ def add_space_before_capital_letters(folder_path):
         print(f'Renamed: {old_file} -> {new_file}')
 
 def add_space_before_character(folder_path, char):
-    char = input("Enter character:")
     for filename in os.listdir(folder_path):
         new_name = filename.replace(char, ' ' + char)
         old_file = os.path.join(folder_path, filename)
@@ -72,4 +74,5 @@ while True:
     elif userinput == '2':
         add_space_before_capital_letters(folder_path)
     elif userinput == '3':
-        add_space_before_character(folder_path, char)
+        add_space_before_character(folder_path, input("Enter character: "))
+input("Press Enter to exit...")

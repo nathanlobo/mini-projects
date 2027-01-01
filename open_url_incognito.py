@@ -1,3 +1,6 @@
+from project_errors import install_error_handler
+install_error_handler()
+
 import subprocess
 import platform
 import os
@@ -334,14 +337,14 @@ def open_url_with_ip_rotation(url, browser='chrome', use_proxy=False):
 
 if __name__ == "__main__":
     # Target URL
-    target_url = "https://jubileebread.com/sxta6axa?key=79bb96b3c4214a050f80d0f5f58a374b"
+    target_url = input("URL to open: ").strip()
     
     # Configuration
-    BROWSER = 'chrome'      # Options: 'chrome', 'firefox', 'edge'
-    USE_PROXY = False       # Set to True to enable proxy (requires valid proxy list)
-    MIN_WAIT_TIME = 7      # Minimum time in seconds before closing browser
-    MAX_WAIT_TIME = 20      # Maximum time in seconds before closing browser
-    LOOP_CONTINUOUSLY = True  # Set to False to run only once
+    BROWSER = input("Browser (chrome/firefox/edge) [chrome]: ").strip().lower() or "chrome"
+    USE_PROXY = input("Use proxy? (y/N): ").strip().lower() == "y"
+    MIN_WAIT_TIME = float(input("Minimum wait in seconds [7]: ").strip() or "7")
+    MAX_WAIT_TIME = float(input("Maximum wait in seconds [20]: ").strip() or "20")
+    LOOP_CONTINUOUSLY = input("Loop continuously? (y/N): ").strip().lower() == "y"
     
     print("=" * 60)
     print("Incognito Browser Launcher with IP Rotation - LOOP MODE")
@@ -401,4 +404,5 @@ if __name__ == "__main__":
     print("2. Or use a VPN service")
     print("3. Or use Tor Browser for anonymity")
     print("=" * 60)
+    input("Press Enter to exit...")
 

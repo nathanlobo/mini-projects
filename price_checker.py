@@ -1,3 +1,6 @@
+from project_errors import install_error_handler
+install_error_handler()
+
 import requests
 from bs4 import BeautifulSoup
 from collections import Counter
@@ -62,20 +65,7 @@ def save_to_computer(product, top_3_prices_list):
             file.write(f'Price: {price}, Frequency: {frequency}\n')
 
 def main():
-    products = (
-                # "100 gm amul butter",
-                # "1 ltr amul milk",
-                # "1 kg all-purpose flour",
-                # "500 gm unsweetened natural cocoa powder",
-                "1 kg sugar",
-                # "100 gm baking soda",
-                # "100 gm baking powder",
-                # "1 kg salt",
-                # "1 ltr vegetable oil",
-                # "12 eggs",
-                # "vanilla extract",
-                # "buttermilk",
-                )
+    products = [p.strip() for p in input("Products to check (comma separated): ").split(",") if p.strip()]
 
     for product in products:
         print(f"Finding price for {product}...")
@@ -85,4 +75,6 @@ def main():
         save_to_computer(product, top_3_prices_list)
         print(f"Top 3 common prices for {product} have been saved")
 
-main()
+if __name__ == "__main__":
+    main()
+    input("Press Enter to exit...")

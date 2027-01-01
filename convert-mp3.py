@@ -1,14 +1,13 @@
+from project_errors import install_error_handler
+install_error_handler()
+
 import os
 
 # This block handles both MoviePy v1.0 and v2.0+ automatically
 try:
     from moviepy import AudioFileClip
 except ImportError:
-    try:
-        from moviepy.editor import AudioFileClip
-    except ImportError:
-        print("MoviePy is not installed. Run: pip install moviepy")
-        exit()
+    from moviepy.editor import AudioFileClip
 
 def convert_and_delete(directory_path):
     # Extensions to target
@@ -49,6 +48,7 @@ def convert_and_delete(directory_path):
 
 # --- Usage ---
 # Replace with your actual folder path
-folder_to_convert = r"C:\Users\nathan\Music\christmas @lobo"
+folder_to_convert = input("Folder containing media files: ").strip().strip('"')
 
 convert_and_delete(folder_to_convert)
+input("Press Enter to exit...")

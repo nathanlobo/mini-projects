@@ -1,3 +1,6 @@
+from project_errors import install_error_handler
+install_error_handler()
+
 # Extended Euclidean with full back‑substitution trace
 
 def euclidean_steps(a, b):

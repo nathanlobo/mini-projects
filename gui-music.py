@@ -1,3 +1,6 @@
+from project_errors import install_error_handler, install_tk_error_handler
+install_error_handler()
+
 import os,sys,subprocess
 import random
 import tkinter as tk
@@ -161,6 +164,7 @@ class MusicPlayer:
 if __name__ == "__main__":
     try:
         root = tk.Tk()
+        install_tk_error_handler(root)
         app = MusicPlayer(root)
         root.mainloop()
     except KeyboardInterrupt:

@@ -1,3 +1,6 @@
+from project_errors import install_error_handler
+install_error_handler()
+
 import zipfile
 import tarfile
 import py7zr
@@ -67,5 +70,6 @@ def extract_all_archives_in_folder(folder_path):
                     break
 
 # Example usage:
-folder_to_scan = r'C:\Users\nathan\HDD\New folder'  # Change to your folder
+folder_to_scan = input("Folder containing archives: ").strip().strip('"')
 extract_all_archives_in_folder(folder_to_scan)
+input("Press Enter to exit...")

@@ -51,7 +51,22 @@ Add a release notes file named `release-notes/davinci-night-light-vX.Y.Z.md`, co
 
 ## Other projects
 
-The other scripts in this repository are independent mini projects with their own dependencies. The DaVinci app does not depend on them.
+The other scripts are independent experiments and utilities. They are not required by the DaVinci app.
+
+| Project | Description | Main dependencies |
+| --- | --- | --- |
+| [`convert-mp3.py`](convert-mp3.py) | Converts supported video/audio files in a selected folder to MP3 and removes the original after a successful conversion. | MoviePy |
+| [`extract.py`](extract.py) | Extracts ZIP, TAR, and 7Z archives into folders. | `py7zr` |
+| [`rename_file.py`](rename_file.py) | Batch renames files by replacing text, spacing capital letters, or adding a space before a selected character. | Python standard library |
+| [`price_checker.py`](price_checker.py) | Searches shopping results and saves common prices to a text file, with optional Google Sheets support. | `requests`, `beautifulsoup4`, `gspread`, `oauth2client` |
+| [`open_url_incognito.py`](open_url_incognito.py) | Opens a URL in a private browser window and can optionally rotate through proxy servers. | `psutil`; `requests` is optional |
+| [`gui-music.py`](gui-music.py) | Tkinter music player with playlists, playback controls, shuffle, and replay modes. | `pygame` |
+| [`dot-dodger.py`](dot-dodger.py) | Small Tkinter game where the player dodges falling objects. | Tkinter |
+| [`guess_the_number.py`](guess_the_number.py) | Console number guessing game. | Python standard library |
+| [`password_generator.py`](password_generator.py) | Generates a random password at a user-selected length. | Python standard library |
+| [`euclid_th.py`](euclid_th.py) | Prints Euclidean algorithm and extended-GCD back-substitution steps. | Python standard library |
+
+These projects are small personal utilities rather than a single supported package. Run a script from the repository folder and follow its prompts. Some are Windows-focused, and some need the dependencies listed in their import errors or above.
 
 ## License
 
