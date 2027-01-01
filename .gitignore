@@ -25,7 +25,9 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
-nightlight.py
+
+# Generated mini-project executables and runtime logs are covered by
+# dist/, build/, and *.log below. Attach release binaries to GitHub releases.
 # PyInstaller
 #  Usually these files are written by a python script from a template
 #  before PyInstaller builds the exe, so as to inject date/other infos into it.

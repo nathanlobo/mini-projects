@@ -4,13 +4,57 @@ import threading
 import logging
 import os
 import ctypes
+import winreg
 from logging.handlers import RotatingFileHandler
 
 import psutil
 import keyboard
 import pystray
 from PIL import Image, ImageDraw
-from nightlight import NightLight  # <-- Imports from your local nightlight.py
+
+class NightLight:
+    """Control the current user's Windows Night Light CloudStore state."""
+
+    KEY = (r"Software\Microsoft\Windows\CurrentVersion\CloudStore\Store\DefaultAccount"
+           r"\Current\default$windows.data.bluelightreduction.bluelightreductionstate"
+           r"\windows.data.bluelightreduction.bluelightreductionstate")
+
+    def _read(self):
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, self.KEY) as key:
+            data, kind = winreg.QueryValueEx(key, "Data")
+        if kind != winreg.REG_BINARY or len(data) < 21 or data[18] not in (0x13, 0x15):
+            raise ValueError("Unrecognized Windows Night Light state format")
+        return data
+
+    def is_enabled(self):
+        return self._read()[18] == 0x15
+
+    def _set(self, enabled):
+        data = bytearray(self._read())
+        if (data[18] == 0x15) == enabled:
+            return
+        # The optional 0x10,0x00 field follows the enabled marker.
+        if enabled:
+            data[18] = 0x15
+            data[23:23] = b"\x10\x00"
+        else:
+            if data[23:25] != b"\x10\x00":
+                raise ValueError("Unrecognized enabled Night Light state")
+            data[18] = 0x13
+            del data[23:25]
+        # Advance the CloudStore change counter so Windows notices the edit.
+        data[10] = (data[10] + 1) & 0xff
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, self.KEY, 0, winreg.KEY_SET_VALUE) as key:
+            winreg.SetValueEx(key, "Data", 0, winreg.REG_BINARY, bytes(data))
+
+    def enable(self):
+        self._set(True)
+
+    def disable(self):
+        self._set(False)
+
+    def toggle(self):
+        self._set(not self.is_enabled())
 
 # --- Single-instance guard (Windows named mutex) ---
 _MUTEX_NAME = "Global\\DaVinciNightLightControl_SingleInstance"
@@ -58,6 +102,7 @@ log.addHandler(logging.StreamHandler())
 # --- State variables ---
 app_enabled = True
 davinci_was_running = False
+restore_nightlight = False
 
 # Initialize the NightLight class from the repo
 nl = NightLight()
@@ -80,12 +125,9 @@ def set_nightlight(enable_mode: bool):
 
 
 def monitor_davinci():
-    global davinci_was_running
+    global davinci_was_running, restore_nightlight
 
     log.info("Monitor thread started. Watching for '%s' every %ds.", PROCESS_NAME, CHECK_INTERVAL)
-
-    # Default to ON when the app first boots
-    set_nightlight(True)
 
     while True:
         try:
@@ -99,13 +141,17 @@ def monitor_davinci():
                 if is_running and not davinci_was_running:
                     # DaVinci just opened -> Turn Night Light OFF
                     log.info("DaVinci Resolve detected — disabling night light.")
-                    set_nightlight(False)
+                    restore_nightlight = nl.is_enabled()
+                    if restore_nightlight:
+                        set_nightlight(False)
                     davinci_was_running = True
 
                 elif not is_running and davinci_was_running:
                     # DaVinci just closed -> Turn Night Light ON
                     log.info("DaVinci Resolve closed — re-enabling night light.")
-                    set_nightlight(True)
+                    if restore_nightlight:
+                        set_nightlight(True)
+                    restore_nightlight = False
                     davinci_was_running = False
             else:
                 log.debug("App is disabled; skipping process check.")
